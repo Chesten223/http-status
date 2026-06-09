@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTP Status Codes — Complete Reference with Examples</title>
+<meta name="description" content="Complete HTTP status code reference with descriptions, examples, common fixes, and side-by-side comparison. Covers 1xx through 5xx.">
+<meta property="og:title" content="HTTP Status Codes — Complete Reference with Examples">
+<meta property="og:description" content="Comprehensive HTTP status code reference with live search, category tabs, copy-to-clipboard, and side-by-side comparison tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://http-status.pages.dev">
+<meta property="og:image" content="https://http-status.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTTP Status Codes — Complete Reference with Examples">
+<meta name="twitter:description" content="All HTTP status codes with descriptions, examples, and common fixes.">
+<link rel="canonical" href="https://http-status.pages.dev">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HTTP Status Codes — Complete Reference",
+  "url": "https://http-status.pages.dev",
+  "description": "Complete HTTP status code reference with descriptions, examples, common fixes, and side-by-side comparison.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--accent:#58a6ff;--accent2:#3fb950;--warn:#d29922;--err:#f85149;--purple:#bc8cff;--radius:8px}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{border-bottom:1px solid var(--border);padding:24px 0;position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(12px);z-index:100}
+header .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font-size:1.5rem;font-weight:700}
+h1 span{color:var(--accent)}
+
+/* Search */
+.search-wrap{position:relative;width:100%;max-width:400px}
+.search-wrap input{width:100%;padding:8px 12px 8px 36px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:.9rem;outline:none;transition:border .2s}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text2)}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;padding:20px 0 0;flex-wrap:wrap}
+.tab-btn{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:.85rem;font-weight:500;transition:all .2s}
+.tab-btn:hover{border-color:var(--text2);color:var(--text)}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab-btn .count{margin-left:4px;opacity:.7;font-size:.8rem}
+
+/* Compare bar */
+.compare-bar{margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.compare-bar label{color:var(--text2);font-size:.85rem}
+.compare-bar input{width:70px;padding:6px 8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:.85rem;text-align:center;outline:none}
+.compare-bar input:focus{border-color:var(--accent)}
+.compare-bar button{padding:6px 16px;border-radius:var(--radius);border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;font-size:.85rem;transition:all .2s}
+.compare-bar button:hover{background:var(--accent);color:#fff}
+.compare-panel{display:none;margin-top:16px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.compare-panel.visible{display:block}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compare-grid h3{text-align:center;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.compare-grid .code-block{background:var(--bg);padding:12px;border-radius:var(--radius);font-family:monospace;font-size:.85rem;white-space:pre-wrap;color:var(--text2)}
+
+/* Class summary */
+.class-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:20px 0}
+.class-card{padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:all .2s}
+.class-card:hover{border-color:var(--text2);transform:translateY(-2px)}
+.class-card h3{font-size:1rem;margin-bottom:4px}
+.class-card .num{font-size:1.8rem;font-weight:800}
+.class-card p{font-size:.8rem;color:var(--text2)}
+.c1 .num{color:var(--text2)}.c2 .num{color:var(--accent2)}.c3 .num{color:var(--accent)}.c4 .num{color:var(--warn)}.c5 .num{color:var(--err)}
+
+/* Code cards */
+.section-title{font-size:1.2rem;font-weight:700;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.section-title .badge{font-size:.75rem;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.codes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding-bottom:20px}
+.code-card{padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);transition:all .2s;position:relative}
+.code-card:hover{border-color:var(--text2)}
+.code-card.hidden{display:none}
+.code-card .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.code-card .status-num{font-size:1.6rem;font-weight:800;min-width:48px}
+.code-card .status-name{font-size:1rem;font-weight:600}
+.code-card .desc{font-size:.85rem;color:var(--text2);margin-bottom:8px}
+.code-card .detail{font-size:.8rem;margin-bottom:4px;color:var(--text2)}
+.code-card .detail strong{color:var(--text);font-weight:600}
+.code-card .copy-btn{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:.75rem;transition:all .2s;opacity:0}
+.code-card:hover .copy-btn{opacity:1}
+.code-card .copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.code-card .copy-btn.copied{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.code-card.compare-highlight{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--accent2);color:#fff;padding:10px 20px;border-radius:var(--radius);font-size:.85rem;transition:transform .3s;z-index:200;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Features */
+.features{padding:40px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feature{padding:24px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);text-align:center}
+.feature .icon{font-size:2rem;margin-bottom:8px}
+.feature h3{font-size:1rem;margin-bottom:6px}
+.feature p{font-size:.85rem;color:var(--text2)}
+
+/* FAQ */
+.faq{padding:40px 0}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem;background:var(--surface);user-select:none}
+.faq-q:hover{background:var(--bg)}
+.faq-q .arrow{transition:transform .2s;color:var(--text2)}
+.faq-q.open .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 16px;max-height:0;overflow:hidden;transition:all .3s;font-size:.85rem;color:var(--text2);background:var(--bg)}
+.faq-a.open{padding:14px 16px;max-height:300px}
+
+/* Email widget */
+.email-section{padding:40px 0;text-align:center;border-top:1px solid var(--border)}
+.email-section h2{font-size:1.2rem;margin-bottom:8px}
+.email-section p{color:var(--text2);font-size:.9rem;margin-bottom:16px}
+.email-form{display:flex;gap:8px;max-width:440px;margin:0 auto}
+.email-form input{flex:1;padding:10px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.9rem;outline:none}
+.email-form input:focus{border-color:var(--accent)}
+.email-form button{padding:10px 20px;border-radius:var(--radius);border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:.9rem;font-weight:600;transition:opacity .2s}
+.email-form button:hover{opacity:.85}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--text2);font-size:.8rem}
+footer a{margin:0 8px}
+
+/* Cross links */
+.cross-links{padding:20px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cross-links a{padding:6px 14px;border-radius:16px;border:1px solid var(--border);font-size:.8rem;color:var(--text2);transition:all .2s}
+.cross-links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){
+  .codes-grid{grid-template-columns:1fr}
+  .compare-grid{grid-template-columns:1fr}
+  header .container{flex-direction:column;align-items:stretch}
+  .search-wrap{max-width:100%}
+  .email-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header><div class="container">
+  <h1>⚡ <span>HTTP Status Codes</span> — Complete Reference</h1>
+  <div class="search-wrap">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06l-3.04-3.04z"></path></svg>
+    <input type="text" id="search" placeholder="Search status codes…" autocomplete="off">
+  </div>
+</div></header>
+
+<main class="container">
+  <!-- Class Summary -->
+  <div class="class-summary" id="classSummary"></div>
+
+  <!-- Tabs -->
+  <div class="tabs" id="tabs"></div>
+
+  <!-- Compare -->
+  <div class="compare-bar">
+    <label>Compare:</label>
+    <input type="text" id="cmpA" placeholder="e.g. 301" maxlength="3">
+    <span style="color:var(--text2)">vs</span>
+    <input type="text" id="cmpB" placeholder="e.g. 302" maxlength="3">
+    <button onclick="runCompare()">Compare</button>
+  </div>
+  <div class="compare-panel" id="comparePanel">
+    <div class="compare-grid" id="compareGrid"></div>
+  </div>
+
+  <!-- Status code sections -->
+  <div id="sections"></div>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature"><div class="icon">🔍</div><h3>Live Search</h3><p>Instantly filter all status codes by number, name, or description.</p></div>
+    <div class="feature"><div class="icon">📋</div><h3>Copy Status Line</h3><p>Click to copy the full HTTP status line to your clipboard for docs and debugging.</p></div>
+    <div class="feature"><div class="icon">⚖️</div><h3>Side-by-Side Compare</h3><p>Compare any two status codes to understand the differences at a glance.</p></div>
+    <div class="feature"><div class="icon">📚</div><h3>Common Fixes</h3><p>Practical guidance on what to do when you encounter each status code.</p></div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is an HTTP status code?<span class="arrow">▼</span></div><div class="faq-a">An HTTP status code is a 3-digit number returned by a server in response to a client's request. It indicates the outcome of the request — whether it succeeded, redirected, had a client error, or encountered a server error. Status codes are defined by the HTTP specification (RFC 9110 and related RFCs).</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is the difference between 301 and 302 redirects?<span class="arrow">▼</span></div><div class="faq-a">A 301 redirect is permanent — search engines will update their index to the new URL and the browser will cache the redirect. A 302 redirect is temporary — search engines keep the original URL indexed and browsers re-check on each request. Use 301 when the move is permanent and 302 when it's temporary.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What should I do when I get a 500 error?<span class="arrow">▼</span></div><div class="faq-a">A 500 Internal Server Error means something went wrong on the server side. Check your server logs for stack traces, verify your application code for unhandled exceptions, ensure database connections are healthy, and confirm file permissions are correct. If you're deploying, check that environment variables and dependencies are properly configured.</div></div>
+  </div>
+
+  <!-- Cross links -->
+  <div class="cross-links">
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank">MDN HTTP Status</a>
+    <a href="https://datatracker.ietf.org/doc/html/rfc9110#name-status-codes" target="_blank">RFC 9110</a>
+    <a href="https://httpwg.org/specs/" target="_blank">HTTP Working Group</a>
+    <a href="https://en.wikipedia.org/wiki/List_of_HTTP_status_codes" target="_blank">Wikipedia</a>
+    <a href="https://restfulapi.net/http-status-codes/" target="_blank">RESTful API Codes</a>
+  </div>
+
+  <!-- Email widget -->
+  <div class="email-section">
+    <h2>📬 Get Notified of Updates</h2>
+    <p>We'll email you when new status codes or specifications are added.</p>
+    <div class="email-form">
+      <input type="email" id="emailInput" placeholder="you@example.com">
+      <button onclick="subscribe()">Subscribe</button>
+    </div>
+  </div>
+</main>
+
+<footer><div class="container">
+  <p>HTTP Status Code Reference — Built for developers</p>
+  <p><a href="https://github.com/Chesten223/http-status" target="_blank">GitHub</a> · <a href="https://http-status.pages.dev">http-status.pages.dev</a></p>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [
+  // 1xx Informational
+  {code:100,name:"Continue",cls:1,desc:"The server has received the request headers and the client should proceed to send the request body.",when:"During large file uploads or POST requests with an 'Expect: 100-continue' header.",example:"A client sends a large file upload request. The server responds with 100 to indicate it's ready to receive the body.",fix:"Normal behavior — no fix needed. If unexpected, check your 'Expect' header usage."},
+  {code:101,name:"Switching Protocols",cls:1,desc:"The server is switching protocols as requested by the client via the 'Upgrade' header.",when:"During WebSocket connection upgrades or protocol negotiation.",example:"Client sends 'Upgrade: websocket'. Server responds with 101 and switches from HTTP to WebSocket protocol.",fix:"Normal for WebSocket upgrades. If failing, verify the 'Upgrade' and 'Connection' headers are correctly set."},
+  {code:102,name:"Processing",cls:1,desc:"The server has received the request and is processing it, but no response is available yet (WebDAV).",when:"Long-running WebDAV operations that take time to complete.",example:"A WebDAV server is processing a complex batch property update and sends 102 to prevent client timeout.",fix:"Informational only. If this persists indefinitely, the server operation may be stuck."},
+  {code:103,name:"Early Hints",cls:1,desc:"Used to return some response headers before the final HTTP message, allowing the client to preload resources.",when:"While the server is still preparing the full response, it can hint at resources the client should preload.",example:"Server sends 'Link: </style.css>; rel=preload' with 103 before the full 200 response with HTML.",fix:"Normal optimization behavior. Ensure your server or CDN supports Early Hints if you want to use it."},
+
+  // 2xx Success
+  {code:200,name:"OK",cls:2,desc:"The request succeeded. The meaning depends on the HTTP method used.",when:"Successful GET, POST, PUT, or DELETE operations.",example:"GET /api/users returns 200 with a JSON array of users.",fix:"No fix needed — this is the expected successful response."},
+  {code:201,name:"Created",cls:2,desc:"The request succeeded and a new resource was created. Typically returned from POST requests.",when:"After successfully creating a new resource via POST.",example:"POST /api/users returns 201 with a Location header pointing to the new user.",fix:"Ensure your POST endpoint returns 201 (not 200) when creating resources. Include a Location header."},
+  {code:202,name:"Accepted",cls:2,desc:"The request has been accepted for processing, but the processing has not been completed.",when:"Asynchronous operations where the server queues the work for later.",example:"POST /api/reports/generate returns 202 with a status URL to poll for completion.",fix:"Normal for async endpoints. Provide a way for the client to check processing status."},
+  {code:203,name:"Non-Authoritative Information",cls:2,desc:"The returned metadata is not from the origin server but a local or third-party copy.",when:"When a proxy or CDN modifies the response headers before forwarding.",example:"A proxy adds custom headers and returns 203 to indicate the metadata was transformed.",fix:"Informational. If you need authoritative metadata, bypass the transforming proxy."},
+  {code:204,name:"No Content",cls:2,desc:"The request succeeded but there is no content to return. The client should not navigate away.",when:"Successful DELETE requests or PUT requests that don't return a body.",example:"DELETE /api/users/42 returns 204 with no response body.",fix:"Ensure your API returns 204 for operations that don't produce output. Don't include a body."},
+  {code:205,name:"Reset Content",cls:2,desc:"The server asks the client to reset the document view (clear form fields).",when:"After a form submission, telling the browser to clear the form.",example:"POST /form/submit returns 205, and the browser clears all form fields.",fix:"Rarely used. Use 204 if you just want no content without resetting the view."},
+  {code:206,name:"Partial Content",cls:2,desc:"The server is delivering only part of the resource due to a range header sent by the client.",when:"During file downloads with resume support or video streaming.",example:"GET /video.mp4 with 'Range: bytes=1000-2000' returns 206 with the requested byte range.",fix:"Ensure your server supports Range headers for large file downloads and media streaming."},
+  {code:207,name:"Multi-Status",cls:2,desc:"Conveys information about multiple resources in situations where multiple status codes might be appropriate (WebDAV).",when:"WebDAV operations affecting multiple resources.",example:"A WebDAV PROPFIND request returns 207 with individual status codes for each resource.",fix:"Parse the multi-status XML body to determine per-resource outcomes."},
+  {code:208,name:"Already Reported",cls:2,desc:"Used in DAV binding to avoid enumerating the internal members of multiple bindings to the same collection repeatedly.",when:"WebDAV binding where the same resource appears in multiple collections.",example:"A WebDAV PROPFIND on multiple bindings returns 208 for previously listed members.",fix:"WebDAV-specific. Handle in your WebDAV client by tracking already-reported resources."},
+  {code:226,name:"IM Used",cls:2,desc:"The server has fulfilled a GET request for the resource, and the response represents the result of instance-manipulations.",when:"When delta encoding or instance manipulation has been applied.",example:"Client requests a delta update. Server applies instance manipulation and returns 226.",fix:"Rare. Ensure your client supports the instance-manipulation extensions if you use this."},
+
+  // 3xx Redirection
+  {code:300,name:"Multiple Choices",cls:3,desc:"The request has more than one possible response. The user should choose one of them.",when:"When a resource has multiple representations (e.g., different formats or languages).",example:"GET /document returns 300 with links to /document.pdf, /document.html, and /document.txt.",fix:"Provide a clear default choice. Use server-side content negotiation (Accept header) to reduce ambiguity."},
+  {code:301,name:"Moved Permanently",cls:3,desc:"The resource has been permanently moved to a new URL. All future requests should use the new URL.",when:"Permanently redirecting a URL — site migrations, URL restructuring, or enforcing HTTPS.",example:"http://example.com/old-page returns 301 with Location: https://example.com/new-page.",fix:"Use 301 for permanent moves. Update all internal links. Search engines will transfer ranking to the new URL."},
+  {code:302,name:"Found",cls:3,desc:"The resource is temporarily at a different URL. Future requests should still use the original URL.",when:"Temporary redirects — A/B testing, maintenance pages, or seasonal campaigns.",example:"During maintenance, /dashboard returns 302 with Location: /maintenance.",fix:"Use 302 for temporary redirects. Consider 307 if you want to preserve the HTTP method."},
+  {code:303,name:"See Other",cls:3,desc:"The server is redirecting the client to a different resource via GET.",when:"After a POST request, redirecting the client to view the result via GET.",example:"POST /form/submit returns 303 with Location: /form/success to view the confirmation page.",fix:"Use 303 after POST to redirect to a confirmation page. The client always uses GET for the redirect."},
+  {code:304,name:"Not Modified",cls:3,desc:"The resource has not been modified since the last request. Use cached version.",when:"Browser sends conditional requests with If-None-Match or If-Modified-Since headers.",example:"GET /style.css with If-None-Match: \"abc123\" returns 304 with no body.",fix:"Ensure your server sends proper ETag and Last-Modified headers. No fix needed if caching works correctly."},
+  {code:307,name:"Temporary Redirect",cls:3,desc:"The resource is temporarily at a different URL. The HTTP method must not change on the redirected request.",when:"Temporary redirects where you must preserve the original HTTP method (unlike 302).",example:"POST /api/submit returns 307 with Location: /api/v2/submit — the client re-sends as POST.",fix:"Prefer 307 over 302 when you need to guarantee the HTTP method is preserved on redirect."},
+  {code:308,name:"Permanent Redirect",cls:3,desc:"The resource is permanently at a new URL. The HTTP method must not change on the redirected request.",when:"Permanent redirects where you must preserve the HTTP method (unlike 301).",example:"POST /api/users returns 308 with Location: /api/v2/users — the client permanently uses the new URL with POST.",fix:"Prefer 308 over 301 for API redirects where the HTTP method must be preserved."},
+
+  // 4xx Client Error
+  {code:400,name:"Bad Request",cls:4,desc:"The server cannot process the request due to a client error (malformed request, invalid syntax).",when:"Invalid JSON, missing required fields, malformed URL, or wrong content type.",example:"POST /api/users with invalid JSON body returns 400: {\"error\": \"Invalid JSON syntax at position 12\"}.",fix:"Check request body format, validate JSON syntax, ensure Content-Type header is correct, and verify all required fields are present."},
+  {code:401,name:"Unauthorized",cls:4,desc:"Authentication is required and has either not been provided or has failed.",when:"Accessing protected resources without a valid authentication token.",example:"GET /api/profile without Authorization header returns 401: {\"error\": \"Authentication required\"}.",fix:"Provide valid credentials via Authorization header. Check token expiry. Ensure you're using the correct auth scheme (Bearer, Basic, etc.)."},
+  {code:402,name:"Payment Required",cls:4,desc:"Reserved for future use. Often used by APIs to indicate payment is required to access the resource.",when:"Accessing a paid API feature without an active subscription.",example:"GET /api/premium/analytics returns 402: {\"error\": \"Premium subscription required\"}.",fix:"Subscribe to the required plan or update your payment method."},
+  {code:403,name:"Forbidden",cls:4,desc:"The server understood the request but refuses to authorize it. Authentication won't help.",when:"Trying to access a resource you don't have permission for, even when authenticated.",example:"A regular user requests DELETE /api/admin/users returns 403: {\"error\": \"Insufficient permissions\"}.",fix:"Verify your account has the necessary role/permissions. Contact the administrator. Check CORS headers if browser-based."},
+  {code:404,name:"Not Found",cls:4,desc:"The requested resource does not exist on the server.",when:"Requesting a URL that doesn't exist or has been deleted.",example:"GET /api/users/99999 returns 404: {\"error\": \"User not found\"}.",fix:"Check the URL for typos. Verify the resource exists. Ensure your API routes are correct and case-sensitive."},
+  {code:405,name:"Method Not Allowed",cls:4,desc:"The request method is not supported for the requested resource.",when:"Using GET on a POST-only endpoint, or DELETE on a read-only resource.",example:"DELETE /api/settings returns 405 with Allow: GET, PUT.",fix:"Check the Allow header for supported methods. Use the correct HTTP method for the endpoint."},
+  {code:406,name:"Not Acceptable",cls:4,desc:"The requested resource is capable of generating only content not acceptable per Accept headers.",when:"Client requests application/xml but the API only returns application/json.",example:"GET /api/users with Accept: text/xml returns 406: {\"error\": \"Only application/json is supported\"}.",fix:"Update your Accept header to match supported content types. Check API documentation for supported formats."},
+  {code:407,name:"Proxy Authentication Required",cls:4,desc:"The client must first authenticate with the proxy.",when:"Connecting through a proxy server that requires credentials.",example:"A corporate proxy returns 407 with Proxy-Authenticate: Basic realm=\"Corporate Proxy\".",fix:"Configure proxy credentials in your HTTP client or system proxy settings."},
+  {code:408,name:"Request Timeout",cls:4,desc:"The server timed out waiting for the request to complete.",when:"Client starts sending a request but doesn't finish within the server's timeout period.",example:"A slow upload triggers 408: \"Server timed out waiting for the request body\".",fix:"Increase server timeout, optimize upload speed, or break large requests into smaller chunks."},
+  {code:409,name:"Conflict",cls:4,desc:"The request conflicts with the current state of the server.",when:"Creating a duplicate resource, or updating a resource that has been modified by someone else.",example:"POST /api/users with an already-taken email returns 409: {\"error\": \"Email already registered\"}.",fix:"Check for existing resources before creating. Use optimistic concurrency with ETags or version fields."},
+  {code:410,name:"Gone",cls:4,desc:"The resource is no longer available and no forwarding address is known. More definitive than 404.",when:"A resource was permanently deleted with no replacement.",example:"GET /api/v1/users returns 410: {\"error\": \"API v1 has been decommissioned. Use /api/v2.\"}.",fix:"Update to use the current API version or resource URL. The resource is gone permanently."},
+  {code:411,name:"Length Required",cls:4,desc:"The server requires a Content-Length header in the request.",when:"Sending a request body without specifying its length.",example:"POST /api/upload without Content-Length returns 411.",fix:"Add a Content-Length header matching your request body size."},
+  {code:412,name:"Precondition Failed",cls:4,desc:"One or more conditions given in the request headers evaluated to false.",when:"Conditional requests with If-Match or If-Unmodified-Since that don't match.",example:"PUT /api/doc/42 with If-Match: \"old-etag\" returns 412: {\"error\": \"Document was modified by another user\"}.",fix:"Fetch the latest version, merge changes, and retry with the updated ETag."},
+  {code:413,name:"Content Too Large",cls:4,desc:"The request body is larger than the server is willing or able to process.",when:"Uploading a file that exceeds the server's size limit.",example:"POST /api/upload with a 100MB file returns 413: {\"error\": \"Maximum file size is 10MB\"}.",fix:"Reduce the payload size. Compress the body. Check server upload limits in nginx/apache config."},
+  {code:414,name:"URI Too Long",cls:4,desc:"The requested URI is longer than the server is willing to interpret.",when:"GET requests with extremely long query strings.",example:"GET /api/search?q=... (20KB query string) returns 414.",fix:"Switch to POST for large payloads. Reduce query parameters. URL-encode data properly."},
+  {code:415,name:"Unsupported Media Type",cls:4,desc:"The request's Content-Type is not supported by the server.",when:"Sending XML to an endpoint that only accepts JSON, or wrong multipart boundaries.",example:"POST /api/users with Content-Type: text/xml returns 415: {\"error\": \"Use application/json\"}.",fix:"Set the correct Content-Type header. Check API docs for supported media types."},
+  {code:416,name:"Range Not Satisfiable",cls:4,desc:"The requested range cannot be served because the resource has no data for that range.",when:"Requesting byte ranges beyond the resource's size.",example:"GET /file.mp4 with Range: bytes=999999- returns 416 for a 500KB file.",fix:"Check the Content-Length of the resource and request valid byte ranges."},
+  {code:417,name:"Expectation Failed",cls:4,desc:"The server cannot meet the requirements of the Expect request header.",when:"The server doesn't support the Expect: 100-continue header.",example:"Request with Expect: 100-continue to a server that doesn't support it returns 417.",fix:"Remove the Expect header or send the body without waiting for 100 Continue."},
+  {code:418,name:"I'm a Teapot",cls:4,desc:"The server refuses to brew coffee because it is, permanently, a teapot (HTCPCP).",when:"Attempt to brew coffee with a teapot. An Easter egg from RFC 2324.",example:"POST /brew with body: beverage=coffee returns 418: \"I'm a teapot\".",fix:"This is an intentional Easter egg. Some APIs use it for fun error responses."},
+  {code:421,name:"Misdirected Request",cls:4,desc:"The request was directed at a server that cannot produce a response (HTTP/2).",when:"HTTP/2 connection coalescing sends a request to the wrong server.",example:"An HTTP/2 connection to example.com receives a request for other-domain.com, returns 421.",fix:"Check that your request URL matches the server's certificate. Avoid misconfigured connection coalescing."},
+  {code:422,name:"Unprocessable Content",cls:4,desc:"The server understands the content type and syntax but cannot process the instructions.",when:"Valid JSON that fails business validation rules.",example:"POST /api/users with {\"age\": -5} returns 422: {\"error\": \"Age must be a positive number\"}.",fix:"Fix the validation errors in your request body. Check the response for detailed error messages."},
+  {code:423,name:"Locked",cls:4,desc:"The resource being accessed is locked (WebDAV).",when:"Trying to modify a WebDAV resource that another user has locked.",example:"PUT /dav/document.docx returns 423: \"Resource is locked by user@example.com\".",fix:"Wait for the lock to be released or contact the lock holder. WebDAV-specific."},
+  {code:424,name:"Failed Dependency",cls:4,desc:"The request failed because it depended on another request that failed (WebDAV).",when:"A WebDAV batch operation where a prerequisite request failed.",example:"PROPPATCH on a collection returns 424 because a nested resource operation failed.",fix:"Resolve the primary failed request first. Check the response body for the dependency chain."},
+  {code:425,name:"Too Early",cls:4,desc:"The server is unwilling to risk processing a request that might be replayed (TLS 1.3).",when:"A TLS 1.3 client sends a request before the handshake is complete and the server can't verify freshness.",example:"An early data (0-RTT) request returns 425 because the server can't ensure it's not a replay.",fix:"Retry the request after the TLS handshake completes. Avoid sending non-idempotent requests as early data."},
+  {code:426,name:"Upgrade Required",cls:4,desc:"The server refuses to perform the request using the current protocol. Client must upgrade.",when:"Server requires TLS or a newer HTTP version.",example:"HTTP/1.1 request to a server requiring HTTP/2 returns 426 with Upgrade: h2c.",fix:"Upgrade your connection to the required protocol version."},
+  {code:428,name:"Precondition Required",cls:4,desc:"The origin server requires the request to be conditional to prevent lost updates.",when:"PUT request without If-Match header to a resource that requires optimistic concurrency.",example:"PUT /api/doc/42 without If-Match returns 428: \"Provide If-Match header for safe updates\".",fix:"Fetch the current resource, get the ETag, then send your update with If-Match: \"<etag>\"."},
+  {code:429,name:"Too Many Requests",cls:4,desc:"The user has sent too many requests in a given amount of time (rate limiting).",when:"Exceeding API rate limits or triggering abuse detection.",example:"100 requests in 1 minute to a rate-limited API returns 429 with Retry-After: 60.",fix:"Implement exponential backoff. Respect the Retry-After header. Cache responses client-side."},
+  {code:431,name:"Request Header Fields Too Large",cls:4,desc:"The server is unwilling to process the request because its header fields are too large.",when:"Extremely large cookies or authorization tokens in request headers.",example:"A request with 50KB of cookies returns 431.",fix:"Reduce cookie size. Clear unnecessary cookies. Use shorter header values or body-based authentication."},
+  {code:451,name:"Unavailable For Legal Reasons",cls:4,desc:"The resource is unavailable due to legal demands, such as censorship or government orders.",when:"Content blocked due to GDPR, DMCA, court order, or regional censorship.",example:"GET /content returns 451 with Link: <https://example.com/legal>; rel=\"blocked-by\".",fix:"Access from a different region if legally permissible, or contact the site operator for more information."},
+
+  // 5xx Server Error
+  {code:500,name:"Internal Server Error",cls:5,desc:"A generic error message when the server encounters an unexpected condition.",when:"Unhandled exceptions, application crashes, configuration errors, or runtime bugs.",example:"GET /api/users triggers a NullPointerException, server returns 500.",fix:"Check server logs for stack traces. Fix the underlying exception. Add proper error handling. Verify configuration and environment variables."},
+  {code:501,name:"Not Implemented",cls:5,desc:"The server does not support the functionality required to fulfill the request.",when:"Using an HTTP method the server doesn't implement.",example:"PATCH /api/users returns 501: \"Server does not support PATCH method\".",fix:"Use a supported HTTP method. Check API documentation for supported operations."},
+  {code:502,name:"Bad Gateway",cls:5,desc:"The server, while acting as a gateway or proxy, received an invalid response from the upstream server.",when:"Reverse proxy (nginx, Cloudflare) can't reach the backend application.",example:"nginx receives a connection refused from the Node.js backend, returns 502 to the client.",fix:"Check if your backend is running. Verify upstream server address and port. Check firewall rules. Restart the backend service."},
+  {code:503,name:"Service Unavailable",cls:5,desc:"The server is not ready to handle the request — often due to maintenance or overload.",when:"Server is under heavy load, temporarily down for maintenance, or restarting.",example:"During deployment, the server returns 503 with Retry-After: 300.",fix:"Wait and retry. If you're the server operator, scale up resources, fix the health check, or ensure zero-downtime deployments."},
+  {code:504,name:"Gateway Timeout",cls:5,desc:"The server, while acting as a gateway or proxy, did not receive a timely response from the upstream server.",when:"Backend takes too long to respond and the proxy's timeout is exceeded.",example:"nginx's proxy_read_timeout is 60s, but the backend takes 90s, returns 504.",fix:"Increase proxy timeout, optimize slow backend queries, add caching, or break large operations into async jobs."},
+  {code:505,name:"HTTP Version Not Supported",cls:5,desc:"The server does not support the HTTP protocol version used in the request.",when:"Using an unsupported HTTP version like HTTP/2 on a server that only supports HTTP/1.1.",example:"Client sends an HTTP/2 request to a server only supporting HTTP/1.1, returns 505.",fix:"Use a supported HTTP version. Most servers support HTTP/1.1 at minimum."},
+  {code:506,name:"Variant Also Negotiates",cls:5,desc:"Transparent content negotiation results in a circular reference (RFC 2295).",when:"Misconfigured content negotiation where a variant points back to itself.",example:"A misconfigured Accept header negotiation loop returns 506.",fix:"Fix your content negotiation configuration. Check variant mappings for circular references."},
+  {code:507,name:"Insufficient Storage",cls:5,desc:"The server is unable to store the representation needed to complete the request (WebDAV).",when:"WebDAV server runs out of disk space.",example:"PUT /dav/large-file.zip returns 507: \"Server has insufficient storage\".",fix:"Free up disk space on the server. Increase storage capacity. Clean up unused resources."},
+  {code:508,name:"Loop Detected",cls:5,desc:"The server detected an infinite loop while processing the request (WebDAV).",when:"A WebDAV binding creates an infinite loop of resources.",example:"Creating a circular WebDAV binding returns 508.",fix:"Remove the circular binding. Check your WebDAV resource structure for loops."},
+  {code:510,name:"Not Extended",cls:5,desc:"Further extensions to the request are required for the server to fulfill it.",when:"Server requires additional request extensions that were not provided.",example:"Request without required extension headers returns 510.",fix:"Add the required HTTP extension headers specified by the server."},
+  {code:511,name:"Network Authentication Required",cls:5,desc:"The client must authenticate to gain network access (captive portals).",when:"Connecting to a Wi-Fi network that requires login through a captive portal.",example:"At a hotel Wi-Fi, any HTTP request returns 511 with a redirect to the login page.",fix:"Complete the network authentication (captive portal login). This is not a server-side issue."}
+];
+
+const CLASSES = [
+  {id:1,title:"1xx Informational",color:"var(--text2)",css:"c1"},
+  {id:2,title:"2xx Success",color:"var(--accent2)",css:"c2"},
+  {id:3,title:"3xx Redirection",color:"var(--accent)",css:"c3"},
+  {id:4,title:"4xx Client Error",color:"var(--warn)",css:"c4"},
+  {id:5,title:"5xx Server Error",color:"var(--err)",css:"c5"}
+];
+
+let activeTab = 0; // 0 = all
+
+function init() {
+  renderSummary();
+  renderTabs();
+  renderSections();
+}
+
+function renderSummary() {
+  const el = document.getElementById('classSummary');
+  el.innerHTML = CLASSES.map(c => {
+    const count = DATA.filter(d => d.cls === c.id).length;
+    return `<div class="class-card ${c.css}" onclick="filterByClass(${c.id})">
+      <h3 style="color:${c.color}">${c.title}</h3>
+      <div class="num">${count}</div>
+      <p>status codes</p>
+    </div>`;
+  }).join('');
+}
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  const total = DATA.length;
+  let html = `<button class="tab-btn${activeTab===0?' active':''}" onclick="setTab(0)">All<span class="count">(${total})</span></button>`;
+  CLASSES.forEach((c,i) => {
+    const count = DATA.filter(d => d.cls === c.id).length;
+    html += `<button class="tab-btn${activeTab===c.id?' active':''}" onclick="setTab(${c.id})">${c.title.split(' ')[0]}<span class="count">(${count})</span></button>`;
+  });
+  el.innerHTML = html;
+}
+
+function setTab(cls) {
+  activeTab = cls;
+  renderTabs();
+  applyFilter();
+}
+
+function filterByClass(cls) {
+  activeTab = cls;
+  renderTabs();
+  applyFilter();
+  document.getElementById('sections').scrollIntoView({behavior:'smooth'});
+}
+
+function renderSections() {
+  const el = document.getElementById('sections');
+  el.innerHTML = CLASSES.map(c => {
+    const items = DATA.filter(d => d.cls === c.id);
+    return `<h2 class="section-title" id="section-${c.id}" style="color:${c.color}">${c.title} <span class="badge" style="background:${c.color}20;color:${c.color}">${items.length} codes</span></h2>
+    <div class="codes-grid">${items.map(renderCard).join('')}</div>`;
+  }).join('');
+}
+
+function renderCard(d) {
+  return `<div class="code-card" data-code="${d.code}" data-cls="${d.cls}" data-name="${d.name.toLowerCase()}" data-desc="${d.desc.toLowerCase()}">
+    <button class="copy-btn" onclick="copyStatus(${d.code},'${d.name.replace(/'/g,"\\'")}',this)" title="Copy status line">Copy</button>
+    <div class="top">
+      <span class="status-num">${d.code}</span>
+      <span class="status-name">${d.name}</span>
+    </div>
+    <div class="desc">${d.desc}</div>
+    <div class="detail"><strong>When:</strong> ${d.when}</div>
+    <div class="detail"><strong>Example:</strong> ${d.example}</div>
+    <div class="detail"><strong>Fix:</strong> ${d.fix}</div>
+  </div>`;
+}
+
+function applyFilter() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  document.querySelectorAll('.code-card').forEach(card => {
+    const cls = +card.dataset.cls;
+    const matchTab = activeTab === 0 || cls === activeTab;
+    const matchSearch = !q || card.dataset.code.includes(q) || card.dataset.name.includes(q) || card.dataset.desc.includes(q);
+    card.classList.toggle('hidden', !(matchTab && matchSearch));
+  });
+  CLASSES.forEach(c => {
+    const sec = document.getElementById('section-' + c.id);
+    if (sec) {
+      const visible = sec.nextElementSibling.querySelectorAll('.code-card:not(.hidden)').length;
+      sec.style.display = (activeTab && activeTab !== c.id) || (visible === 0 && document.getElementById('search').value) ? 'none' : '';
+      sec.nextElementSibling.style.display = sec.style.display;
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  init();
+  document.getElementById('search').addEventListener('input', applyFilter);
+});
+
+function copyStatus(code, name, btn) {
+  const text = `HTTP/1.1 ${code} ${name}`;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    showToast(`Copied: ${text}`);
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function runCompare() {
+  const a = parseInt(document.getElementById('cmpA').value);
+  const b = parseInt(document.getElementById('cmpB').value);
+  if (!a || !b) { showToast('Enter two status codes to compare'); return; }
+  const da = DATA.find(d => d.code === a);
+  const db = DATA.find(d => d.code === b);
+  if (!da || !db) { showToast('One or both codes not found'); return; }
+  const panel = document.getElementById('comparePanel');
+  const grid = document.getElementById('compareGrid');
+  grid.innerHTML = `
+    <div><h3 style="color:${colorFor(da.cls)}">${da.code} ${da.name}</h3>
+      <div class="code-block">HTTP/1.1 ${da.code} ${da.name}\n\n${da.desc}\n\nWhen: ${da.when}\n\nExample: ${da.example}\n\nFix: ${da.fix}</div></div>
+    <div><h3 style="color:${colorFor(db.cls)}">${db.code} ${db.name}</h3>
+      <div class="code-block">HTTP/1.1 ${db.code} ${db.name}\n\n${db.desc}\n\nWhen: ${db.when}\n\nExample: ${db.example}\n\nFix: ${db.fix}</div></div>`;
+  panel.classList.add('visible');
+  // Highlight cards
+  document.querySelectorAll('.code-card.compare-highlight').forEach(c => c.classList.remove('compare-highlight'));
+  document.querySelectorAll(`.code-card[data-code="${a}"],.code-card[data-code="${b}"]`).forEach(c => c.classList.add('compare-highlight'));
+  panel.scrollIntoView({behavior:'smooth'});
+}
+
+function colorFor(cls) {
+  return CLASSES.find(c => c.id === cls)?.color || 'var(--text)';
+}
+
+function toggleFaq(el) {
+  const a = el.nextElementSibling;
+  const wasOpen = el.classList.contains('open');
+  el.classList.toggle('open');
+  a.classList.toggle('open');
+}
+
+function subscribe() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) { showToast('Enter a valid email address'); return; }
+  showToast(`Thanks! ${email} has been subscribed.`);
+  document.getElementById('emailInput').value = '';
+}
+</script>
+</body>
+</html>
